@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Studio Guide · FROG Studio</title><link rel="stylesheet" href="style.css"><body>
+<header><a class="brand" href="index.html"><b class="mark"></b>FROG Studio</a><nav aria-label="Studio guides"><a href="garageband.html">GarageBand</a><a href="reason.html">Reason 14</a></nav></header>
+<main><article><h1>GarageBand studio setup</h1><details class="toc"><summary>Jump to a setup task</summary><ul><li><a href="#set-up-the-starter-song">Set up the starter song</a></li><li><a href="#play-the-hardware">Play the hardware</a></li><li><a href="#restore-trigger-finger-presets">Restore Trigger Finger presets</a></li><li><a href="#monome-drum-sequencer-option-8">Monome drum sequencer · option 8</a></li><li><a href="#roland-fp-10-over-bluetooth-midi">Roland FP-10 over Bluetooth MIDI</a></li></ul></details>
+<p>Extract the folder on the Mac and double-click Studio Setup.command. It uses Python 3.9 or later (3.12 recommended), with a private environment in ~/Library/Application Support/FROG Studio. First launch needs internet. Start with option 2 to see the actual CoreMIDI port names. If a device appears under a generic name, disconnect and reconnect it to identify the port. Option 1 opens GarageBand. Use the guide once, save the project as “Studio Starter”, and duplicate it for each session.</p>
+<h2 id="set-up-the-starter-song">Set up the starter song</h2>
+<ol>
+<li>In Audio MIDI Setup, select the aggregate containing the Arrow, USB Xenyx and U-Control, or create it with the + button. Put the Arrow first. Set a common supported sample rate and enable drift correction on the two Behringers. Confirm the input numbers shown for each device.</li>
+<li>In GarageBand Settings → Audio/MIDI, select the aggregate input and the Arrow output. Add mono audio tracks for Guitar and Vocal on the Arrow, and stereo tracks for Circuit on the U-Control and Synth Mix on the Xenyx, adapting these labels to the physical cables. Use Configure Track Header → Record Enable to arm several audio tracks. Monitor each source in one place to avoid hearing a doubled signal.</li>
+<li>Add a Software Instrument track named “Pads” and choose an acoustic or electronic drum kit in the Library. Select this track when drumming. Use Memory Recall then pad P1 on the original Trigger Finger to load its GM Drum Kit if factory presets are present. Option 3 listens directly and shows each note and velocity while GarageBand plays it.</li>
+<li>Add a second Software Instrument track named “Grid Keys”. Select it when using option 5. GarageBand plays the selected software instrument from incoming controllers. Track names and MIDI channels alone do not isolate the pads from the grid.</li>
+<li>Save. The helper leaves GarageBand editing, audio device selection and track arming in your hands. You can start independent live routes in additional launcher windows, using each grid or controller route once.</li>
+</ol>
+<h2 id="play-the-hardware">Play the hardware</h2>
+<table>
+<thead>
+<tr>
+<th>Instrument</th>
+<th>Session setup</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M-VAVE FM-1 (assumed model)</td>
+<td>Use option 7 to play it from a controller, for example the monologue keyboard. Choose the FM-1 USB destination and its receive channel. Record its 3.5 mm stereo output through a stereo line input pair. If the monologue also sounds, turn down its audio return for this take.</td>
+</tr>
+<tr>
+<td>Original Novation Circuit</td>
+<td>Play its pads or patterns and record its L/R audio. For an external keyboard, choose the Circuit synth receive channel and the Circuit destination in option 7.</td>
+</tr>
+<tr>
+<td>Korg monologue</td>
+<td>Play its keys and record the mono OUTPUT. To audition its sound from the Mac use option 4 and the SOUND destination if multiple ports appear. Use the KBD/KNOB source when using its keys to play another device.</td>
+</tr>
+<tr>
+<td>Original Polyend Tracker</td>
+<td>Play a pattern locally and record its stereo output. For option 4, configure MIDI input to accept USB and use a playable instrument and matching receive channel on the Tracker.</td>
+</tr>
+<tr>
+<td>monome 64</td>
+<td>Install serialosc from monome.org/docs/serialosc/setup/ and close other grid apps. Option 5 discovers an 8 × 8 grid, creates the virtual MIDI source FROG Grid 64 and lights held keys. Leave the helper running while playing. Ctrl-C stops it.</td>
+</tr>
+</tbody>
+</table>
+<p>MIDI carries the performance. Separate audio tracks require separate audio input channels. Instruments mixed on the Xenyx share its stereo USB return if yours is a stereo-output model. The helper does not generate tempo or transport. For a first pass, record one hardware pattern at a time at the project tempo.</p>
+<h2 id="restore-trigger-finger-presets">Restore Trigger Finger presets</h2>
+<p>Normal startup preserves pad programming. Option 6 sends a trusted original Trigger Finger factory bank in raw binary .syx format to its named USB output after confirmation. Save any custom presets first. An Enigma XML library, Trigger Finger Pro bank, or generic GM Reset message cannot substitute for that bank. No verified factory .syx is included. If you have access to M-Audio Enigma, its documented factory restore is to select the blue Trigger Finger defaults and send that bank. Then press Memory Recall and P1, choose Pads in GarageBand, and test the kit. The helper validates framing only. A successful send does not verify the bank contents or the hardware response.</p>
+<p>References: <a href="https://support.apple.com/en-us/102171">Apple aggregate audio setup</a> · <a href="https://cf3.zzounds.com/media/TriggerFinger_UG_03EN_V3-3670ba9829d1c10caca124d79f59212b.PDF">Original Trigger Finger user guide</a> · <a href="https://monome.org/docs/serialosc/osc/">monome serialosc protocol</a> · <a href="https://www.m-vave.com/product?id=fm-1">FM-1</a></p>
+<h2 id="monome-drum-sequencer-option-8">Monome drum sequencer · option 8</h2>
+<p>Select a GarageBand software-instrument Drum Kit, choose option 8 and enter a tempo. The starter groove has kicks on beats 1 and 3, snares on 2 and 4, and eighth-note closed hats. Each column is a sixteenth note. Tap a lit step to remove it or an empty step to add it, even during playback.</p>
+<table>
+<thead>
+<tr>
+<th>Grid row, from the top</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–6</td>
+<td>Kick, snare, closed hi-hat, open hi-hat, clap, low tom</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Moving playhead on the displayed half of the bar</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Button 1 plays or stops. Buttons 2 and 3 show steps 1–8 and 9–16. Button 8 saves the full bar as a MIDI file.</td>
+</tr>
+</tbody>
+</table>
+<p>The sequencer runs on its own clock. For exact alignment, save with bottom-right and drag the MIDI file from <strong>~/Music/FROG Grid Beats</strong> onto your GarageBand drum track at a bar line. Loop the region to extend it. Each export creates a new file. Save edits before leaving this mode. Ctrl-C stops playback and returns to the menu. Option 5 still plays notes directly from the grid.</p>
+<h2 id="roland-fp-10-over-bluetooth-midi">Roland FP-10 over Bluetooth MIDI</h2>
+<ol>
+<li>Power on the FP-10 and turn on Bluetooth on the Mac. On the piano, hold <strong>FUNCTION</strong> and press <strong>C♯7</strong> (the black key immediately to the right of C7, one octave below the highest C). This enables Bluetooth MIDI.</li>
+<li>Choose <strong>3 · Audio MIDI Setup</strong> in the FROG master menu. In the Mac menu bar choose <strong>Window → Show MIDI Studio</strong>, click the <strong>Bluetooth</strong> icon, find <strong>FP-10</strong>, and click <strong>Connect</strong>.</li>
+<li>Return to the master menu and choose <strong>4 · Check connected MIDI devices</strong>. Look for the FP-10 under MIDI sources. If it disappears after power cycling, reopen the MIDI Studio Bluetooth window and reconnect.</li>
+<li>In GarageBand, select a <strong>Software Instrument</strong> track and load a piano patch. Record a few notes and a sustain-pedal press, then play back through the Arrow. Bluetooth carries the performance as MIDI. To capture the FP-10’s own piano tone, connect its headphone output to a stereo line-input pair and record an audio track.</li>
+</ol>
+<p>Some regional FP-10 models omit Bluetooth. The piano’s USB COMPUTER port provides a wired MIDI fallback. <a href="https://support.roland.com/hc/en-us/articles/14969314718363-FP-10-How-to-connect-to-a-Mac-via-Bluetooth-MIDI">Roland’s Mac pairing guide</a></p>
+<p><a href="https://github.com/mconstant/frog-garageband-studio/blob/main/GarageBand-Studio-Setup.zip?raw=true">Download this DAW profile</a> · GitHub sign-in required</p></article></main><footer>FROG Studio &nbsp; / &nbsp; Mac setup</footer></body></html>
