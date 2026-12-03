@@ -1,8 +1,111 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Studio setup · FROG Studio</title><link rel="stylesheet" href="style.css"><body>
-<header><a class="brand" href="index.html"><b class="mark"></b>FROG Studio</a><nav aria-label="Studio guides"><a href="garageband.html">GarageBand</a><a href="reason.html">Reason 14</a></nav></header>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FROG Studio</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="studio.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="#studio">🐴 FROG Studio</a>
+  <nav aria-label="Studio navigation">
+    <a href="#studio">Grid</a>
+    <a href="#first-launch">First launch</a>
+    <a href="#guides">DAW guides</a>
+  </nav>
+</header>
 <main>
-<div class="hero"><div><h1>Studio setup</h1><p>Install the Mac mini launcher, connect your instruments, and set up a session in Reason or GarageBand.</p><a class="button" href="https://github.com/mconstant/frog-garageband-studio/blob/main/FROG-Studio-Installer.zip?raw=true">Download Mac installer ↓</a><p class="small">Sign in with a GitHub account that has access to the studio scripts.</p></div><div class="gridbox" aria-hidden="true"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="warm"></i><i class="on"></i><i class=""></i><i class="warm"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div>
-<section><h2>First launch</h2><ol><li>Unzip <strong>FROG-Studio-Installer.zip</strong> and double-click <strong>Install FROG Studio.command</strong>. First install requires internet and Python 3.9 or later; 3.12 is recommended.</li><li>Open <strong>FROG Studio.command</strong> in your user Applications folder. Choose <strong>4</strong> to check connected MIDI devices, or <strong>3</strong> for Audio MIDI Setup.</li><li>Choose your DAW below to configure the session and save a starter song.</li></ol></section>
-<section><h2>DAW guides</h2><div class="cards"><a class="card" href="garageband.html"><strong>GarageBand ↗</strong><span>Audio inputs, Trigger Finger drums and MIDI recording.</span></a><a class="card" href="reason.html"><strong>Reason 14 ↗</strong><span>Redrum, Kong, sequencer capture and clocked slice cutting.</span></a></div></section>
-<section><h2>Hardware &amp; controls</h2><div class="quick"><a href="reason.html#grid-controls-and-capture">Monome grid</a><a href="reason.html#write-midi-between-l-and-r">Loop recording</a><a href="reason.html#mlr-inspired-live-slice-cutter">Slice cutter</a><a href="reason.html#switch-from-drums-to-a-synth">Chords &amp; frets</a><a href="reason.html#enable-macos-accessibility">Mac permissions</a><a href="garageband.html#roland-fp-10-over-bluetooth-midi">FP-10 Bluetooth</a><a href="garageband.html#restore-trigger-finger-presets">Trigger Finger SysEx</a><a href="reason.html#record-the-hardware">External synth routing</a></div><p>Playing the Artiphon INSTRUMENT 1? Connect it over USB, then choose <strong>4</strong> in the master menu to find its MIDI port. Select a software instrument in your DAW, or use profile option <strong>7</strong> to play a hardware synth.</p></section>
-<section><h2>Software downloads</h2><div class="quick"><a href="https://www.python.org/downloads/macos/">Python for Mac</a><a href="https://monome.org/docs/serialosc/setup/">monome serialosc</a><a href="https://apps.apple.com/us/app/garageband/id682658836">GarageBand</a><a href="https://www.reasonstudios.com/download/reason">Reason</a><a href="https://www.uaudio.com/downloads">Universal Audio</a></div></section></main><footer>FROG Studio &nbsp; / &nbsp; Mac setup</footer></body></html>
+  <section id="studio" class="studio">
+    <div>
+      <h1>FROG Studio</h1>
+      <div class="field-row">
+        <button id="connect" class="button">Connect MIDI</button>
+        <span id="midi-status" role="status">MIDI is disconnected.</span>
+      </div>
+      <div class="fields">
+        <label>MIDI input <select id="midi-input" disabled><option value="">None</option></select></label>
+        <label>MIDI output <select id="midi-output" disabled><option value="">None</option></select></label>
+        <label>Instrument profile
+          <select id="profile">
+            <option value="redrum">Reason Redrum</option>
+            <option value="kong">Reason Kong</option>
+            <option value="garageband">GarageBand Drum Kit</option>
+            <option value="synth">Generic Synth</option>
+          </select>
+        </label>
+        <label>Grid mode
+          <select id="mode">
+            <option value="drums">Drum sequencer</option>
+            <option value="melody">Melodic</option>
+          </select>
+        </label>
+        <label style="flex-direction:row;align-items:center;gap:8px;cursor:pointer"><input id="auto-switch" type="checkbox"> Auto-switch from DAW</label>
+      </div>
+      <p id="profile-info" class="small"></p>
+      <div id="drum-controls">
+        <div class="fields">
+          <label>Tempo (BPM) <input id="tempo" type="number" min="30" max="300" value="120"></label>
+          <label>Pattern length (steps) <input id="length" type="number" min="1" max="64" value="16"></label>
+        </div>
+        <div class="field-row">
+          <button id="play" class="button">Play</button>
+          <button id="clear">Clear pattern</button>
+          <button id="export">Export MIDI</button>
+        </div>
+      </div>
+      <div id="melody-controls" class="field-row" hidden>
+        <button id="octave-down">Octave −</button>
+        <output id="octave">Octave 0</output>
+        <button id="octave-up">Octave +</button>
+      </div>
+      <h2 class="tester-heading">MIDI input test</h2>
+      <p id="midi-test" role="status">Select a MIDI input and tap a pad or key to see its note and velocity.</p>
+    </div>
+    <div class="grid-panel">
+      <div id="grid" class="gridbox" role="group" aria-label="Virtual 8 by 8 Monome grid"></div>
+      <p id="grid-status" class="small"></p>
+      <p id="grid-help" class="small"></p>
+    </div>
+  </section>
+  <section id="first-launch">
+    <h2>First launch</h2>
+    <ol>
+      <li>Connect your MIDI gear. Open FROG Studio over HTTPS in a browser with Web MIDI support, then choose <strong>Connect MIDI</strong> and grant access.</li>
+      <li>Select your input and tap a pad or key to check its note and velocity. Select the output that reaches your instrument. On macOS, use Audio MIDI Setup to inspect hardware or enable the IAC Driver for DAW routing.</li>
+      <li>Open your DAW, select the track receiving MIDI and choose the matching instrument profile here. Use the guide below to configure the session and save a starter song.</li>
+    </ol>
+  </section>
+  <section id="guides">
+    <h2>DAW guides</h2>
+    <div class="cards">
+      <a class="card" href="garageband.html" target="studio-guide"><strong>GarageBand</strong><span>Audio inputs, Trigger Finger drums and MIDI recording.</span></a>
+      <a class="card" href="reason.html" target="studio-guide"><strong>Reason 14</strong><span>Redrum, Kong, sequencer capture and clocked slice cutting.</span></a>
+    </div>
+    <h3>Hardware &amp; controls</h3>
+    <div class="quick">
+      <a href="reason.html#grid-controls-and-capture" target="studio-guide">Monome grid</a>
+      <a href="reason.html#write-midi-between-l-and-r" target="studio-guide">Loop recording</a>
+      <a href="reason.html#mlr-inspired-live-slice-cutter" target="studio-guide">Slice cutter</a>
+      <a href="reason.html#switch-from-drums-to-a-synth" target="studio-guide">Chords &amp; frets</a>
+      <a href="reason.html#enable-macos-accessibility" target="studio-guide">Mac permissions</a>
+      <a href="garageband.html#roland-fp-10-over-bluetooth-midi" target="studio-guide">FP-10 Bluetooth</a>
+      <a href="garageband.html#restore-trigger-finger-presets" target="studio-guide">Trigger Finger SysEx</a>
+      <a href="reason.html#record-the-hardware" target="studio-guide">External synth routing</a>
+    </div>
+    <p>For an Artiphon INSTRUMENT 1, connect it over USB and select its port in the MIDI input tester. Select a software instrument in your DAW to play it, or route the controller to an external synth from your DAW.</p>
+    <iframe name="studio-guide" title="DAW setup guide" src="garageband.html" loading="lazy"></iframe>
+    <h3>Software downloads</h3>
+    <div class="quick">
+      <a href="https://www.python.org/downloads/macos/">Python for Mac</a>
+      <a href="https://monome.org/docs/serialosc/setup/">monome serialosc</a>
+      <a href="https://apps.apple.com/us/app/garageband/id682658836">GarageBand</a>
+      <a href="https://www.reasonstudios.com/download/reason">Reason</a>
+      <a href="https://www.uaudio.com/downloads">Universal Audio</a>
+    </div>
+  </section>
+</main>
+<footer>FROG Studio</footer>
+</body>
+</html>
