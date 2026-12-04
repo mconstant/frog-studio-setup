@@ -1,0 +1,119 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Controller Maps · FROG Studio</title><link rel="stylesheet" href="style.css"><body>
+<header><a class="brand" href="index.html"><b class="mark"></b>FROG Studio</a><nav aria-label="Studio guides"><a href="tutor.html">Studio tutor</a><a href="garageband.html">GarageBand</a><a href="reason.html">Reason 14</a></nav></header>
+<main><article><h1>Reason controller maps</h1>
+<h2>Play Reason from the Korg monologue</h2>
+<ol>
+<li>Connect the monologue by USB. In its <strong>GLOBAL EDIT → button 7 (GLOBAL 5)</strong>, enable <strong>MIDI Tx CC</strong>. Enable <strong>MIDI Tx Pitch Bend</strong> and assign the program's slider to <strong>PITCH BEND</strong> if you want the slider to bend notes. Choose <strong>Local SW Off</strong> in button 4 if you want to silence the hardware keyboard's local synth while playing software. Return it to On for standalone playing. <a href="https://cdn.korg.com/us/support/download/files/ef17d3cc8944f370c3ec62358c9f032e.pdf">Korg monologue owner's manual</a></li>
+<li>Install the bundled Remote files using the studio installer action or run <code>python3 controller_maps.py install-remote</code> from the studio folder. Quit and reopen Reason. The command installs three files in your user Library under <code>Application Support/Propellerhead Software/Remote</code>, in <code>Codecs/Lua Codecs/FROG Studio</code> and <code>Maps/FROG Studio</code>. Reinstalling refreshes these three FROG files. <a href="https://github.com/Automate-Pros/reason-remote-setup#manual-install">Remote folder locations</a></li>
+<li>Open <strong>Reason → Settings → MIDI → Control surfaces → Add manually</strong>. Choose manufacturer <strong>FROG Studio</strong>, model <strong>Korg monologue</strong>, and the physical input that receives notes from its keyboard. Set it as master keyboard to follow the selected instrument track. Disable duplicate Easy MIDI or generic keyboard routes on that port.</li>
+<li>Select a SubTractor track. Play a key, turn <strong>Cutoff</strong>, then release the key. The note should stop and the instrument's filter frequency should follow the knob. Select a Combinator track and turn the same knob. <strong>Rotary 1</strong> should now move. Absolute knobs take effect at their physical position. <a href="https://www.reasonstudios.com/news/post/control-remote">Reason Remote mapping</a></li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Selected track</th>
+<th>Monologue controls available</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SubTractor</td>
+<td>Cutoff, resonance, filter envelope attack/decay/amount, LFO rate/amount, VCO 1 shape → oscillator phase difference</td>
+</tr>
+<tr>
+<td>Thor</td>
+<td>Filter 1 cutoff/resonance, VCO 1/2 shape → Rotary 1/2</td>
+</tr>
+<tr>
+<td>Malström</td>
+<td>Filter A cutoff/resonance, filter envelope attack/decay, VCO 1 shape → oscillator A index, drive → shaper amount</td>
+</tr>
+<tr>
+<td>Europa</td>
+<td>Filter cutoff/resonance/drive, VCO 1/2 shape → engine 1/2 shape</td>
+</tr>
+<tr>
+<td>Monotone</td>
+<td>Filter cutoff/resonance/drive, envelope amount, VCO 2 level → oscillator mix</td>
+</tr>
+<tr>
+<td>NN-XT</td>
+<td>Filter cutoff/resonance, amplitude envelope attack/decay</td>
+</tr>
+<tr>
+<td>Combinator</td>
+<td>Four rotaries and four buttons as below</td>
+</tr>
+</tbody>
+</table>
+<p>Device and parameter spellings follow published Remote maps. <a href="https://github.com/carlosedp/Reason-MPKMini-Remote/tree/master/Remote/Maps/Akai">MPK mini mappings</a> · <a href="https://github.com/vashe25/launchkey_mini_mk3_ext">Launchkey mappings</a></p>
+<h2>A common Combinator layout</h2>
+<p>Use these roles for FROG patches. The controller follows Rotary 1–4 and Button 1–4 on any Combinator. Existing patches retain the designer's assignments and labels. In a new Combinator, open <strong>Show Editor</strong>, select the contained instrument, and make one <strong>Modulation Routing</strong> row per assignment. Set the source, choose its device target, adjust the minimum and maximum while listening, and label the front panel. Save the Combinator patch. When a patch has no suitable function for a button, leave that row empty. <a href="https://docs.reasonstudios.com/reason14/the-combinator">Combinator editor</a></p>
+<table>
+<thead>
+<tr>
+<th>Combinator source</th>
+<th>Physical control</th>
+<th>Suggested role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rotary 1</td>
+<td>Cutoff, CC43</td>
+<td>Brightness or filter cutoff</td>
+</tr>
+<tr>
+<td>Rotary 2</td>
+<td>Resonance, CC44</td>
+<td>Resonance or tonal emphasis</td>
+</tr>
+<tr>
+<td>Rotary 3</td>
+<td>EG Attack, CC16</td>
+<td>Amp attack or onset</td>
+</tr>
+<tr>
+<td>Rotary 4</td>
+<td>EG Decay, CC17</td>
+<td>Decay or tail length</td>
+</tr>
+<tr>
+<td>Button 1</td>
+<td>VCO 1 Wave, CC50</td>
+<td>Second layer on/off</td>
+</tr>
+<tr>
+<td>Button 2</td>
+<td>VCO 2 Wave, CC51</td>
+<td>Modulation on/off</td>
+</tr>
+<tr>
+<td>Button 3</td>
+<td>Sync/Ring, CC60</td>
+<td>Drive on/off</td>
+</tr>
+<tr>
+<td>Button 4</td>
+<td>EG Type, CC61</td>
+<td>Space effect on/off</td>
+</tr>
+</tbody>
+</table>
+<p>For the buttons use the two extreme switch positions. The low MIDI extreme sends off and the high extreme sends on. The split is at value 64. These switches also change the hardware program's sound when playing the monologue locally.</p>
+<h2>NI Komplete instruments</h2>
+<p>Install and authorize your instrument and its libraries through Native Access. Restart standalone Reason and find the installed VST3 in the Instruments palette. Load a playable preset. Control-click its Plugin Rack Device and choose <strong>Combine</strong>. In the Combinator editor, select the plugin as the target device and enable <strong>Receive Notes</strong>. Set the four rotaries and buttons using the table above and the parameters exposed by this particular preset. <a href="https://docs.reasonstudios.com/reason14/working-with-vst-plugins">Reason VST hosting and Combinator support</a></p>
+<ul>
+<li><strong>Massive or Massive X</strong> — connect the four rotaries to the synth's first four exposed macros. In the synth patch, assign these macros to cutoff, resonance, attack, and decay. Save this as a Combinator patch for that sound.</li>
+<li><strong>Kontakt libraries</strong> — use each library's host-automation parameters. For example, map Brightness to the library's tone control and Tail to its release control. If the desired knob is absent, expose it through Kontakt host automation where the library permits. For an acoustic library with a fixed envelope, use an available attack or release articulation and label the control accordingly.</li>
+<li><strong>Effects and switches</strong> — use an exposed on/off parameter or map a Button to an effect mix with a dry minimum and the desired wet maximum. Reload your saved Combinator, target its sequencer track, and verify each control by ear. For another controller, assign its first four knobs and switches to these same Combinator sources.</li>
+</ul>
+<h2>Trigger Finger into Battery 4</h2>
+<ol>
+<li>On the <strong>original M-Audio Trigger Finger</strong>, press <strong>Memory Recall</strong>, then <strong>P1</strong> for the factory GM Drum Kit. Use zero transpose, switch <strong>Locked Velocity</strong> off, and leave Note Mute off. The studio bridge translates that preset's deliberately nonsequential pad notes. A customized memory needs its own source list. <a href="https://cf3.zzounds.com/media/TriggerFinger_UG_03EN_V3-3670ba9829d1c10caca124d79f59212b.PDF">M-Audio Trigger Finger user guide, Preset Memories</a></li>
+<li>Start the Battery bridge with the physical Trigger Finger input. For the CLI, use the studio Python environment to run <code>python3 controller_maps.py inputs</code>, then <code>python3 controller_maps.py battery --input &quot;EXACT PORT NAME&quot;</code>. Leave it running while playing. In Reason, disable the physical Trigger Finger's Easy MIDI input and any surface using that port. Enable <strong>FROG Battery Pads</strong> under Easy MIDI Inputs, then select Battery's sequencer track. To keep drums on Battery while the monologue plays another track, add <strong>FROG Battery Pads</strong> as a separate generic MIDI keyboard and lock that surface to Battery instead.</li>
+<li>Load Battery 4 VST3 and a kit. Each pad now sends one chromatic note, <strong>P1 = 36</strong> through <strong>P16 = 51</strong>, left to right starting at the bottom row. MIDI note numbers avoid octave-label differences. Original note-on velocity, note-off velocity and zero-velocity releases pass through. The bridge limits its output to mapped notes and polyphonic key pressure.</li>
+<li>Battery kits can assign arbitrary notes, ranges and overlapping cells. Tap each pad and watch which cell lights. To bind an intended cell, select it, enable <strong>Learn</strong> beside <strong>Key Range</strong>, and tap its pad twice to set both range endpoints to that note. Repeat for the sixteen intended cells and remove any overlapping key assignments. Save a new kit with that layout. Confirm P1, P4, P5 and P16 hit the intended cells, then test a soft and hard strike. Hold and release a pad on a gated cell to hear its note-off response. <a href="https://support.native-instruments.com/support/solutions/articles/69000879955-battery-changing-the-key-range-of-a-cell">Battery cell key ranges</a></li>
+</ol>
+<p>For a custom Trigger Finger memory, inspect its MIDI notes in physical P1–P16 order and pass them as <code>--notes 36,38,40,37,50,48,45,41,56,39,42,46,49,57,51,53</code>, replacing those factory values with yours. Use <code>--base 48</code> if the kit already has sixteen adjacent cells starting on note 48. To return to the original Redrum setup, stop the bridge, restore the physical input in Reason, and recall P15.</p>
+</article></main><footer>FROG Studio &nbsp; / &nbsp; Mac setup</footer></body></html>

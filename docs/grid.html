@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grid Instruments · FROG Studio</title><link rel="stylesheet" href="style.css"><body>
+<header><a class="brand" href="index.html"><b class="mark"></b>FROG Studio</a><nav aria-label="Studio guides"><a href="tutor.html">Studio tutor</a><a href="garageband.html">GarageBand</a><a href="reason.html">Reason 14</a></nav></header>
+<main><article><h1>Grid instruments</h1>
+<p>Connect an 8×8 monome and start serialosc. Open FROG Studio, choose an instrument and start the grid. Stop the session before switching instruments. Rows below count from the top, buttons from the left.</p>
+<h2>Kong drum sequencer</h2>
+<p>Kong opens with <strong>all 16 pads visible together</strong> in the left four columns of rows 3–6. The bottom-left of that square is pad 1. Move right for pads 2–4, up one row for 5–8, then 9–12 and 13–16. Tap a pad to select its sequence. With transport stopped you also hear the pad until you lift your finger. The lit selector shows which sound you're editing.</p>
+<p>Rows 1 and 2 show the selected sound's next 16 steps starting at the displayed page. Tap to toggle a hit. Row 7 selects the starting page in increments of eight steps. Bottom buttons 4/5/6 switch to the six-lane editor for pads 1–6, 7–12 or 13–16. Press the current bank again to return to the 16-pad selector. Redrum uses the six-lane editor for its ten sounds.</p>
+<p>In Reason, enable <strong>FROG Grid Drums</strong> as an input, select Kong and load a kit. Send MIDI clock and Song Position Pointer to <strong>FROG Reason Clock</strong> and enable <strong>Send MIDI Clock</strong>. Press Play in Reason. Tap bottom <strong>8</strong> to export every voice and page to Music/FROG Grid Beats. Import that file or record directly in the DAW. A Kong patch can link or mute pads or assign several to the same drum. For a one-to-one check, load sixteen distinct drums and keep the default pad assignments. <a href="https://docs.reasonstudios.com/reason12/kong-drum-designer">Reason Kong manual</a></p>
+<h2>Circuit melody sequencer</h2>
+<p>Select <strong>Circuit</strong>. Enable <strong>FROG Circuit</strong> as a MIDI input and select a software instrument. In GarageBand, choose the same BPM on both sides and start from the grid's bottom-left button. For repeats that align exactly to GarageBand bars, export and drag in the MIDI. In Reason, enable the clock output described above and start Reason.</p>
+<ol>
+<li>Play the top two rows. Row 2, button 1 starts at C3 (MIDI 48). Notes ascend to the right, continuing on row 1. The pads stay in scale. Play two or more at once to choose a chord.</li>
+<li>Tap empty steps in rows 3 and 4 to place your last note or chord. Tap a filled step to clear it. Hold a step and tap individual notes to add or remove pitches. You can hold several steps and edit them together.</li>
+<li>Row 5 selects 16-step pages. Choose a 64-step length for four pages. Bottom 2/3 shift the keyboard by an octave, 4 cycles major → minor → minor pentatonic, and 5/6 move the root a semitone. Play a new note after changing key to select it. Existing steps keep their pitches.</li>
+<li>Bottom <strong>8</strong> saves a MIDI clip to <strong>Music/FROG Grid Melodies</strong>. Import it or record the virtual MIDI input. Patterns are session-local, so export before stopping the instrument.</li>
+</ol>
+<h2>mlr loop deck</h2>
+<p>Prepare up to seven <strong>one-bar 4/4 loops</strong> as mono or stereo integer PCM WAV files. Name them <code>01-drums.wav</code>, <code>02-bass.wav</code>, and so on to set their order. Choose their folder, set the project tempo, and start <strong>mlr</strong>. Each row is a loop and each column is an eighth-note starting point. Tap a pad to queue the cut for the next sixteenth. The new row cuts off the previous loop. The deck plays the actual audio and adjusts pitch and speed together to fit one bar.</p>
+<ul>
+<li><strong>GarageBand:</strong> set BPM and tap bottom <strong>1</strong> for the internal transport.</li>
+<li><strong>Reason:</strong> enable outgoing clock to <strong>FROG Reason Clock</strong>, then use Reason Play/Stop. Set the initial BPM to the song tempo for the first beat.</li>
+<li>Bottom <strong>2</strong> silences the active row. Bottom <strong>4</strong> reverses direction and <strong>6</strong> repeats the current sixteenth. Tap again to return to forward play or release the repeat.</li>
+<li>Bottom <strong>8</strong> starts a stereo recording. Press it again to finish. Drag the WAV from <strong>Music/FROG Loop Takes</strong> into a GarageBand or Reason audio track. Start capture close to your first downbeat and trim the leading silence in the DAW. The deck plays through the default audio output. Recording captures only the deck.</li>
+</ul>
+</article></main><footer>FROG Studio &nbsp; / &nbsp; Mac setup</footer></body></html>

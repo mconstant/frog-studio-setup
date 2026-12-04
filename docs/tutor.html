@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Tutor · FROG Studio</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="tutor.css">
+<script src="tutor.js" defer></script>
+</head>
+<body><header><a class="brand" href="index.html"><b class="mark"></b>FROG Studio</a><nav aria-label="Studio guides"><a href="garageband.html">GarageBand</a><a href="reason.html">Reason 14</a><a href="tutor.html" aria-current="page">Tutor</a></nav></header>
+<main><div class="intro"><h1>Studio Tutor</h1><p>Choose an assignment, record a take and get feedback from its waveform. Your recordings and attempts stay in this browser on this device.</p></div>
+<noscript>Enable JavaScript to select assignments and analyze a take locally.</noscript>
+<div class="workbench"><aside><h2>Practice sequence</h2><div id="lessons"></div></aside>
+<div><section id="brief" aria-live="polite"><p>Loading assignments…</p></section>
+<section><h2>Submit a take</h2><form id="submit-take">
+<label for="recording">Audio export</label><input id="recording" type="file" accept=".wav,audio/wav,audio/x-wav" required>
+<small>Export a PCM WAV, up to 32 MB, with the count-in and metronome muted.</small>
+<label for="reflection">Listening notes</label><textarea id="reflection" rows="3" maxlength="3000" placeholder="Which instrument did you play? What do you hear, and what would you change?" required></textarea>
+<button class="button" id="grade">Grade and save take</button><p id="status" role="status"></p>
+</form></section>
+<section><h2>My submissions</h2><p class="small">Saved in this browser’s site storage. Clearing site data deletes the history. Download a recording and its review brief to keep a copy or attach both to a chat for listening feedback.</p><div id="history"></div></section></div>
+</div></main><footer>FROG Studio &nbsp; / &nbsp; Studio Tutor</footer></body></html>
