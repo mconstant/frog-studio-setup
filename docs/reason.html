@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reason 14 Guide · FROG Studio</title><link rel="stylesheet" href="style.css"><body>
 <header><a class="brand" href="index.html">🐴 FROG Studio</a><nav aria-label="Studio guides"><a href="tutor.html">Studio tutor</a><a href="garageband.html">GarageBand</a><a href="reason.html">Reason 14</a></nav></header>
-<main><article><h1>Reason 14 studio setup for Mac</h1><details class="toc"><summary>Jump to a setup task</summary><ul><li><a href="#first-song">First song</a></li><li><a href="#grid-controls-and-capture">Grid controls and capture</a></li><li><a href="#mlr-inspired-live-slice-cutter">mlr-inspired live slice cutter</a></li><li><a href="#switch-from-drums-to-a-synth">Switch from drums to a synth</a></li><li><a href="#write-steps-into-a-redrum-rack-pattern">Write steps into a Redrum rack pattern</a></li><li><a href="#record-the-hardware">Record the hardware</a></li><li><a href="#roland-fp-10-over-bluetooth-midi">Roland FP-10 over Bluetooth MIDI</a></li><li><a href="#native-app-instruments">Native app instruments</a></li></ul></details>
+<main><article><h1>Reason 14 studio setup for Mac</h1><details class="toc"><summary>Jump to a setup task</summary><ul><li><a href="#first-song">First song</a></li><li><a href="#reason-player-grid-programs">Reason Player grid programs</a></li><li><a href="#chord-sequencer">Chord Sequencer</a></li><li><a href="#beat-map-and-bassline-generator">Beat Map and Bassline Generator</a></li><li><a href="#dual-arpeggio">Dual Arpeggio</a></li><li><a href="#drum-sequencer">Drum Sequencer</a></li><li><a href="#polystep-and-the-note-layouts">PolyStep and the note layouts</a></li><li><a href="#grid-controls-and-capture">Grid controls and capture</a></li><li><a href="#mlr-inspired-live-slice-cutter">mlr-inspired live slice cutter</a></li><li><a href="#switch-from-drums-to-a-synth">Switch from drums to a synth</a></li><li><a href="#write-steps-into-a-redrum-rack-pattern">Write steps into a Redrum rack pattern</a></li><li><a href="#record-the-hardware">Record the hardware</a></li><li><a href="#roland-fp-10-over-bluetooth-midi">Roland FP-10 over Bluetooth MIDI</a></li><li><a href="#native-app-instruments">Native app instruments</a></li></ul></details>
 <p>Open <strong>Reason 14 Setup.command</strong>. Choose <strong>2</strong> to check the connected MIDI ports. Choose <strong>1</strong> to launch standalone Reason. If multiple Reason versions are installed, verify the version in About Reason. The launcher and Python dependencies are shared with GarageBand.</p>
 <h2 id="first-song">First song</h2>
 <ol>
@@ -10,6 +10,72 @@
 <li>Start option <strong>8</strong>, select your grid, choose <strong>Redrum</strong> or <strong>Kong</strong>, and enter <strong>1–64 sixteenths</strong>. The length is local to the grid. For a 64-step Redrum pattern, enter 64 here as well. Enable <strong>FROG Grid Drums</strong> under Easy MIDI Inputs and select the drum instrument's track. In <strong>Settings → Sync → MIDI Clock Sync Out</strong> select <strong>FROG Reason Clock</strong>, enable <strong>Send Song Position Pointer</strong> and enable <strong>Options → Sync → Send MIDI Clock</strong>. Start and stop in Reason. The grid advances once per six MIDI clocks and follows tempo and position changes. If the cursor stays still, check both the clock destination and Send MIDI Clock. Option 5 is the separate melodic grid.</li>
 <li>Save the song as <strong>FROG Studio Starter.reason</strong> and use Save As for each session.</li>
 </ol>
+<h2 id="reason-player-grid-programs">Reason Player grid programs</h2>
+<p>In Frog Studio, choose your Player by name and click <strong>Start grid</strong>. The Terminal equivalent is option <strong>12</strong> in the Reason profile. The layouts fit the <strong>8×8 monome 64</strong>. Count rows from the top and columns from the left. Bottom-left mutes or enables FROG’s MIDI output. The LEDs show FROG’s session state. Record performances or save the Reason song to keep your work.</p>
+<ol>
+<li>Add the corresponding Player above an instrument and select the instrument’s track. Start the grid, then enable <strong>FROG Player Notes</strong> under Reason <strong>Settings → MIDI → Easy MIDI Inputs</strong>. Chord Sequencer, Dual Arpeggio, PolyStep and Drum Sequencer work through this note input.</li>
+<li>For the chord rhythm and drum step loop, choose <strong>FROG Reason Clock</strong> as Reason’s MIDI clock destination, enable song position and <strong>Options → Sync → Send MIDI Clock</strong>, then press Play in Reason. The other layouts respond to presses without a Frog clock connection. Beat Map and Bassline Generator still need their own Run button or Reason transport to generate a groove.</li>
+<li>For the XY layouts and parameter rows, click <strong>Install Player controls</strong> in Frog Studio (Terminal option <strong>13</strong>). Restart Reason, start a Player grid, then add manufacturer <strong>FROG Studio</strong>, model <strong>Player Controls</strong> under Reason’s MIDI control surfaces. Set its input to <strong>FROG Player Controls</strong>. Use <strong>FROG Player Notes</strong> separately for notes.</li>
+<li>For each parameter named below, use <strong>Edit Remote Override Mapping</strong> on the intended Player instance. Pick the <strong>Player Controls</strong> surface and its named item, or enable Learn and tap the relevant row. For an XY pad, use bottom <strong>2</strong> to send X alone and <strong>3</strong> for Y alone during Learn. If a patch presents its XY controls through Combinator rotaries, assign those rotaries. Exit mapping mode and save the assignments in your Reason song or template. Start Reason playback and move one axis at a time to check the mapping. <a href="https://docs.reasonstudios.com/reason14/menu-and-dialog-reference">Reason Remote mapping</a></li>
+</ol>
+<h3 id="chord-sequencer">Chord Sequencer</h3>
+<p>Enable <strong>MIDI</strong> and <strong>Ext</strong> on Chord Sequencer. The upper-left 4×4 bank selects its 16 chord pads, numbered across each row. Tap bottom <strong>8</strong> to sound the selected chord immediately. Rows <strong>5–6</strong> toggle 16 rhythm steps, eight per row. Select a chord, turn on steps 1 and 9, then start Reason. Swap chords as the rhythm runs. Row 7 marks the beat position within each group of eight steps. With Ext off, selecting a chord also plays it. <a href="https://docs.reasonstudios.com/plusre/chord-sequencer-player">Chord Sequencer manual</a></p>
+<h3 id="beat-map-and-bassline-generator">Beat Map and Bassline Generator</h3>
+<p>The top six rows are a two-dimensional instrument. Beat Map moves from left to right across <strong>Map X</strong> and from bottom to top across <strong>Map Y</strong>. Bassline Generator uses the same gestures to select <strong>OnBeat</strong> and <strong>OffBeat</strong> source patterns. Select the generator banks on the rack and leave its rhythm under generator control. Hold a map position and tap one of the eight slots on row <strong>7</strong> to bookmark it. Release the map and tap that lit slot to recall both coordinates. Bookmarks last for the current grid session. <a href="https://docs.reasonstudios.com/reason14/working-with-players">Beat Map manual</a> · <a href="https://docs.reasonstudios.com/plusre/bassline-generator-player">Bassline Generator manual</a></p>
+<h3 id="dual-arpeggio">Dual Arpeggio</h3>
+<p>Set Arp 1’s input range to MIDI <strong>36–59</strong> and Arp 2’s to <strong>60–83</strong>. Turn both sections on and leave the device’s Hold switches off to use the grid latches. The left and right halves of the upper six rows play the two ranges. The lowest pitch in each half is at the lower left. Bottom <strong>3</strong> toggles left latch and bottom <strong>6</strong> toggles right latch. With latch on, tap to add or remove individual notes. Switch latch off to release that side. <a href="https://docs.reasonstudios.com/reason14/working-with-players">Dual Arpeggio manual</a></p>
+<h3 id="drum-sequencer">Drum Sequencer</h3>
+<p>Put Drum Sequencer above a drum instrument. Set its eight lane notes to MIDI <strong>36–43</strong> (or use the Player’s LRN button with Frog row 4). Choose a lane on row <strong>3</strong>. Rows <strong>1–2</strong> toggle its 16 steps. Row <strong>4</strong> plays the eight voices live. The last step touched is the edit target. To select an existing step without toggling it, hold bottom <strong>7</strong> and tap the step. Row <strong>5</strong> sets its velocity, row <strong>6</strong> columns 1–4 choose 1, 2, 3 or 6 hits, and row <strong>7</strong> sets probability from zero to full.</p>
+<p>Start Reason to hear Frog’s pattern. To transfer hits into the rack, select an empty pattern, arm <strong>Record</strong> on Drum Sequencer, play one cycle, then disarm Record and mute Frog. Reason records the notes that fired, quantized by the Player. Rolls and probability remain live Frog settings. Rack edits and existing rack steps do not feed back to the grid. <a href="https://docs.reasonstudios.com/plusre/drum-sequencer-player">Drum Sequencer recording</a></p>
+<h3 id="polystep-and-the-note-layouts">PolyStep and the note layouts</h3>
+<p>On <strong>PolyStep Sequencer</strong>, enable <strong>Rec</strong> and <strong>Step</strong> on the rack. Row <strong>1</strong> picks a velocity. Use rows <strong>2–7</strong> to play notes or build a chord with several fingers. Release the last finger to advance the rack one step. <a href="https://docs.reasonstudios.com/plusre/polystep-sequencer-player">PolyStep manual</a></p>
+<p>The following layouts put each named control on a separate row, starting at the top. Tap farther right for a higher value. The remaining rows through row 7 play notes. In these layouts and PolyStep, moving right adds one semitone and moving up adds five. Bottom <strong>3/4</strong> shift down/up an octave. Bottom <strong>8</strong> releases held grid notes.</p>
+<table>
+<thead>
+<tr>
+<th>Player</th>
+<th>Parameter rows in order</th>
+<th>Play it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arpeggio Lab</td>
+<td>Movement Shape, Movement Density, Shift Rhythm</td>
+<td>Hold notes below the strips and change how the Movement section plays them.</td>
+</tr>
+<tr>
+<td>Scales &amp; Chords</td>
+<td>Notes, Inversion</td>
+<td>Enable Chords, set the rack’s scale and play roots below the strips.</td>
+</tr>
+<tr>
+<td>Pattern Mutator</td>
+<td>Octave + Pitch, Swap, Density</td>
+<td>Load or record a pattern. Assign bottom <strong>7</strong> to <strong>Mutate</strong> and press it to apply the selected amounts. Use Key mode to trigger phrases from the note field.</td>
+</tr>
+<tr>
+<td>Quad Note Generator</td>
+<td>Master Vary</td>
+<td>Use Key mode, enable variation on a note line, and play a root while moving across the top row.</td>
+</tr>
+<tr>
+<td>Note Echo</td>
+<td>Repeats, Step Length, Pitch</td>
+<td>Tap notes below the strips and tune the repeat count, spacing and pitch interval.</td>
+</tr>
+<tr>
+<td>Note Tool</td>
+<td>Adjust Pitch, Adjust Velocity</td>
+<td>Enable the relevant Adjust functions and shape incoming grid notes.</td>
+</tr>
+<tr>
+<td>Random Tool</td>
+<td>Probability, Random Pitch Chance</td>
+<td>Enable the Probability and Random Pitch sections and play a repeating figure while changing its odds.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="grid-controls-and-capture">Grid controls and capture</h2>
 <ul>
 <li>Kong starts with the 4×4 pad selector described in <a href="grid.html">Grid Instruments</a>. In the bank editor, the top six rows edit the visible voices. Bottom buttons <strong>4, 5, 6</strong> select banks starting at voices <strong>1, 7, 13</strong>. Redrum ends at voice 10 (note 45), Kong at pad 16 (note 51). Empty rows have no effect. All banks play together.</li>
