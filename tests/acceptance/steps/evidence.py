@@ -99,3 +99,31 @@ def stopped(context):
     assert context.process.returncode != 0
     assert context.report == {"status": "disabled", "video": {"status": "not_applicable"}}
     assert set(context.store.iterdir()) == context.before
+
+
+@given("an old marked tutorial run, a recent run and an unrelated folder")
+def history(context):
+    import time
+    directory = TemporaryDirectory()
+    context.add_cleanup(directory.cleanup)
+    context.store = Path(directory.name)
+    for name in ("run-old123", "run-new123", "run-xyz789"):
+        (context.store / name).mkdir()
+    for name in ("run-old123", "run-new123"):
+        (context.store / name / ".frog-tutor-run").touch()
+    stamp = time.time() - 4 * 86400
+    os.utime(context.store / "run-old123" / ".frog-tutor-run", (stamp, stamp))
+
+
+@when("the operator prunes tutorial evidence")
+def prune(context):
+    context.process = subprocess.run(
+        ["node", "tests/tutor.cjs", "--prune"], cwd=ROOT, capture_output=True, text=True,
+        env={**os.environ, "FROG_TUTOR_EVIDENCE": str(context.store)}, timeout=5,
+    )
+
+
+@then("only the old marked run is removed")
+def expired(context):
+    assert context.process.returncode == 0, context.process.stderr
+    assert {f.name for f in context.store.iterdir()} == {"run-new123", "run-xyz789"}

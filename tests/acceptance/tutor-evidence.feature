@@ -13,3 +13,8 @@ Feature: Review the Studio tutor's two-bar groove assignment
     Given the optional tutor suite is disabled
     When the test runner receives a tutorial request
     Then it reports the suite disabled without launching the browser or writing evidence
+
+  Scenario: The private store expires old tutorial media
+    Given an old marked tutorial run, a recent run and an unrelated folder
+    When the operator prunes tutorial evidence
+    Then only the old marked run is removed
