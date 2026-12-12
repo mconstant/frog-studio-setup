@@ -1,0 +1,127 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>After Hours studio tour · FROG Studio</title><link rel="stylesheet" href="style.css"><style>.scroll{overflow:auto}td{vertical-align:top}th{white-space:nowrap}article li{margin-bottom:.7rem}article h2{margin-top:2rem}</style><body><header><a class="brand" href="index.html">FROG Studio</a><nav aria-label="Studio guides"><a href="presets.html">Preset guide</a><a href="reason.html">Reason 14</a></nav></header><main><article><h1>FROG Studio listening and live-coding tour</h1><p><a href="https://github.com/mconstant/frog-preset-library/releases/tag/v1.1.0">Download the Mac pack</a> · <a href="https://github.com/mconstant/frog-preset-library/releases/download/v1.1.0/After-Hours-listening-tour.wav">Download the 36-second listening reel</a></p>
+<p>Start on the Mac mini with <strong>Install Night Register.command</strong>. Open <strong>pack/After Hours listening tour.wav</strong> for a two-bar excerpt of each new song in the order below. To hear a whole arrangement, double-click <strong>Start FROG live tour.command</strong>, choose a palette and choose <strong>mix</strong>. The three live-coding choices play a one-bar scene built from that palette's actual slices and instrument.</p>
+<h2>The After Hours collection</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Reference</th>
+<th>Song</th>
+<th style="text-align:right">BPM</th>
+<th>NN-XT or Kontakt instrument</th>
+<th>Drum kit</th>
+<th>Listen or play</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K-pop · aespa</td>
+<td>Prism Relay</td>
+<td style="text-align:right">126</td>
+<td>Chrome Prism</td>
+<td>Prism Cuts</td>
+<td>Play the metallic hook soft, then above velocity 89 to hear the brighter attack.</td>
+</tr>
+<tr>
+<td>K-pop rap · 3RACHA / Stray Kids</td>
+<td>Cut the Lights</td>
+<td style="text-align:right">140</td>
+<td>Switchyard Brass</td>
+<td>Stop Bar Cuts</td>
+<td>Listen for the last beat dropping out before the turnaround. Play a short brass answer into the gap.</td>
+</tr>
+<tr>
+<td>Dance-pop</td>
+<td>Paper Chorus</td>
+<td style="text-align:right">125</td>
+<td>Sugar Circuit</td>
+<td>Flash Pop Cuts</td>
+<td>Follow the pluck up an octave while the kick keeps all four beats.</td>
+</tr>
+<tr>
+<td>J-pop</td>
+<td>Lantern Steps</td>
+<td style="text-align:right">150</td>
+<td>Lantern Bells</td>
+<td>Lantern Cuts</td>
+<td>Follow the bell up through four chord changes. Keep the last high note short.</td>
+</tr>
+<tr>
+<td>Lo-fi hip-hop · Joji</td>
+<td>Half Lit</td>
+<td style="text-align:right">75</td>
+<td>Frayed Felt</td>
+<td>Room Tone Cuts</td>
+<td>Let the felt chord decay. Leave space for the late backbeat and the mechanical tick.</td>
+</tr>
+<tr>
+<td>90s R&amp;B</td>
+<td>Satin Return</td>
+<td style="text-align:right">84</td>
+<td>Satin Tines</td>
+<td>Satin Cuts</td>
+<td>Play a soft ninth chord, then accent only its top note to hear the tine bark.</td>
+</tr>
+<tr>
+<td>90s boom bap</td>
+<td>Dust Invoice</td>
+<td style="text-align:right">90</td>
+<td>Dust Organ</td>
+<td>Crate Ink Cuts</td>
+<td>Alternate the original pad order and the turnaround. Listen for the ghost snare before beat four.</td>
+</tr>
+<tr>
+<td>New jack swing</td>
+<td>Double Dutch</td>
+<td style="text-align:right">105</td>
+<td>Pocket Clav</td>
+<td>Double Dutch Cuts</td>
+<td>Play all 16 pads evenly. The delayed offbeat hats and clav jabs make the groove swing.</td>
+</tr>
+</tbody>
+</table></div>
+<p>All eight kits map pads 1–16 to MIDI notes 36–51. The beat is split into sixteen equal lengths. The melodic instruments span notes 24–84 with soft and bright layers split at velocity 90.</p>
+<h2>A first session in 20 minutes</h2>
+<ol>
+<li><strong>Hear the pocket · 2 minutes.</strong> Play the listening tour, then choose <strong>Double Dutch → mix</strong>. Listen for how the kick and offbeat hats answer each other. Stop after the bar-nine dropout.</li>
+<li><strong>Change four drum hits · 4 minutes.</strong> In <strong>Start FROG live tour.command</strong>, choose <strong>Pocket Clav → strudel</strong>, then click <strong>Run edits</strong>. Replace the last four drum numbers <code>12 13 14 15</code> with <code>12 6 15 7</code>. Click <strong>Run edits</strong> again. The clav part stays in place while the drum turnaround changes. <strong>Stop</strong> silences it. <strong>Save edits on Mac</strong> keeps your version for the next visit. Leave Terminal open while playing. Strudel downloads its pinned engine on first use and uses the cached copy afterward.</li>
+<li><strong>Hear what the keys contribute · 4 minutes.</strong> Choose <strong>Frayed Felt → sonic-pi</strong>. The launcher opens Sonic Pi and copies the scene with its sample paths filled in. Paste into an empty buffer and click <strong>Run</strong>. In <code>melody</code>, replace one pitch with <code>nil</code> and run again. The soft keys leave a hole above the continuing break. Click <strong>Stop</strong>. To keep the edit, use Sonic Pi's Save As and choose the working file printed by the launcher.</li>
+<li><strong>Repitch the sample · 3 minutes.</strong> Choose <strong>Lantern Bells → supercollider</strong>. The launcher opens an editable working copy. Put the cursor inside the outer parentheses and press <strong>Cmd+Return</strong>. Raise one number in <code>notes</code> by 12 and evaluate again. It plays the same sampled bell an octave higher. <strong>Cmd+.</strong> stops it. <strong>Cmd+S</strong> saves your edit. The first launch needs SuperCollider's audio server to boot.</li>
+<li><strong>Move to Reason · 4 minutes.</strong> Open standalone Reason, run <strong>Build Reason showcases.command</strong>, choose <strong>4</strong>, then the song number. Select the matching kit and melodic patch from the table in <strong>User Library → Night Register Instruments</strong>. Use <strong>Night Coil</strong> on the bass track. Move each imported clip onto its matching NN-XT track at the same bar. For an exact comparison, choose edition <strong>1</strong> to get three aligned audio stems. <a href="https://github.com/mconstant/frog-preset-library/blob/v1.1.0/SHOWCASES.md">Reason loading guide</a></li>
+<li><strong>Put it under your fingers · 3 minutes.</strong> Load the matching <strong>.nbkt</strong> in Battery 4 or use <strong>Send to Polyend Tracker.command</strong> with the original Tracker card mounted. Open the project named after the kit. Pattern 01 plays all sixteen chops in order and pattern 02 rearranges the ending. Run <strong>Archive live edits.command</strong> on the Mac to back up your saved Strudel, Sonic Pi and SuperCollider files locally and push them to the private backup branch.</li>
+</ol>
+<p>For a guided return, tell me <strong>“Start the FROG tour at Double Dutch”</strong> or give me the scene and the last change you heard. We can take one control at a time.</p>
+<h2>Three ways to play the same material</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Environment</th>
+<th>Open and run</th>
+<th>Change first</th>
+<th>Stop or recover</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strudel</td>
+<td>The launcher starts a loopback web page and supplies all 16 drum samples and the pitched key sample. Click <strong>Run edits</strong> or <strong>Cmd+Return</strong>.</td>
+<td>Change individual numbers inside <code>n(...)</code>; each number selects a slice from 0 through 15. The second line uses MIDI note numbers.</td>
+<td>Click <strong>Stop</strong>. Reload to reopen the last locally saved version. Ctrl+C closes the server.</td>
+</tr>
+<tr>
+<td>Sonic Pi</td>
+<td>The launcher copies editable Ruby into the clipboard. Paste into an empty Sonic Pi buffer, then click <strong>Run</strong>.</td>
+<td>Edit the <code>order</code> and <code>melody</code> arrays. <code>sleep 0.25</code> advances one sixteenth in a four-beat bar.</td>
+<td>Click <strong>Stop</strong>. Save the buffer in <strong>~/Music/FROG Live Coding</strong> for backup.</td>
+</tr>
+<tr>
+<td>SuperCollider</td>
+<td>The launcher opens the .scd file. Evaluate the block with <strong>Cmd+Return</strong>.</td>
+<td>Edit <code>order</code> or <code>notes</code> and reevaluate. <code>(pitch-60).midiratio</code> transposes the sampled middle C.</td>
+<td>Press <strong>Cmd+.</strong>. Reevaluate the block to restart.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ready-to-edit sources live under <strong>pack/Live coding</strong>. Working copies live under <strong>~/Music/FROG Live Coding</strong>. If Sonic Pi or SuperCollider is missing, the launcher prints its official installer link and keeps the scene ready. The browser starts on your Mac's loopback address. The Strudel scene uses the sample map supplied by that local page. <a href="https://strudel.cc/learn/samples/">Strudel sample maps</a> · <a href="https://sonic-pi.net/">Sonic Pi tutorial and downloads</a> · <a href="https://supercollider.github.io/downloads">SuperCollider downloads</a></p>
+<h2>Second session at the hardware desk</h2>
+<p>Start with <strong>Carbon Copy</strong> and compare its original break to Pocket Ledger's recut. Move to <strong>Night Service</strong>, mute its bass stem and play <strong>Spare Voltage A</strong> on the TD-3. Use <strong>Send to TD-3.command</strong> to back up and transfer the bank. End with <strong>Weak Signal</strong> and play its chord clip through <strong>Reed Glass</strong> on the FM-1. The hardware guide covers transfer, slot selection and local backups. <a href="https://mconstant.github.io/frog-studio-setup/presets.html#hardware">Published hardware guide</a></p>
+<h2>Playback checks</h2><p>All eight scenes produced audio in each environment on Linux. Strudel 1.4.0 also passed edit, save and stop checks. Sonic Pi 3.2.2 and SuperCollider 3.13.0 produced non-silent recordings. The Mac GUI, Reason song saves and physical Tracker still need a studio audition.</p></article></main><footer>FROG Studio · Night Register</footer></body></html>
